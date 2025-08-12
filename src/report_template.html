@@ -1,0 +1,15 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Stock Analysis Report</title></head>
+<body>
+<h1>Stock Analysis Report - {{ timestamp }}</h1>
+{% for item in results %}
+  <h2>{{ item.ticker }}</h2>
+  <p>Last Close: {{ item.metrics.last_close }} &nbsp; 1d %: {{ item.metrics.change_pct_1d | round(2) }}%</p>
+  <p>Volatility (annual,20): {{ item.metrics.volatility_annual_20 | round(4) }}</p>
+  <img src="{{ item.images[0] }}" style="max-width:900px;"><br>
+  <img src="{{ item.images[1] }}" style="max-width:900px;"><br>
+  <hr>
+{% endfor %}
+</body>
+</html>
